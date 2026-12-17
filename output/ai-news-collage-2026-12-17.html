@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 산업 클리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #1c1b19;
+    --ink: #161513;
+    --cream: #f3ecdc;
+    --accent: #e4002b;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+    --mast: "Playfair Display", "Noto Serif KR", Georgia, serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #3a352c 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, #2c2a33 0%, transparent 60%),
+      var(--desk);
+    color: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  /* ---------- header ---------- */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 44px; border-bottom: 3px double rgba(243,236,220,.45); padding-bottom: 22px; }
+  .kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 7vw, 92px); line-height: 1; margin: 10px 0 14px; letter-spacing: -.03em; text-wrap: balance; }
+  .lede { max-width: 62ch; font-size: 16px; color: rgba(243,236,220,.82); margin: 0; }
+  .meta { text-align: right; font-size: 13px; color: rgba(243,236,220,.7); font-variant-numeric: tabular-nums; }
+  .meta b { display: block; font-family: var(--mast); font-size: 30px; color: var(--cream); letter-spacing: -.01em; }
+
+  /* ---------- collage ---------- */
+  .board { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px 10px; align-items: start; }
+  .clip {
+    --r: 0deg; --x: 0px; --y: 0px; --paper: #f4eedd; --fg: var(--ink);
+    position: relative; display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 22px 18px; background: var(--paper); color: var(--fg);
+    text-decoration: none;
+    transform: rotate(var(--r)) translate(var(--x), var(--y));
+    box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 18px 34px -14px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.3);
+    transition: transform .25s ease, box-shadow .25s ease;
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px);
+  }
+  .clip:hover, .clip:focus-visible { transform: rotate(0deg) scale(1.03); z-index: 30; outline: none; box-shadow: 0 30px 60px -18px rgba(0,0,0,.9), 0 0 0 2px var(--accent); }
+  .clip::before { /* tape */
+    content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 236, 170, .55); box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+  .clip:nth-child(even)::before { left: 18%; transform: rotate(5deg); background: rgba(220, 230, 240, .5); }
+  .clip:nth-child(3n)::before { left: 78%; transform: rotate(-7deg); }
+
+  /* layout: 7/5 · 4/4/4 · 5/7 · 4/4/4 — overlaps come from rotation + offsets */
+  .clip:nth-child(1)  { grid-column: span 7; --r: -1.2deg; --paper: #f6f0e1; z-index: 3; }
+  .clip:nth-child(2)  { grid-column: span 5; --r: 2deg;   --y: 18px; --x: -8px; --paper: #17161a; --fg: #f3ecdc; z-index: 4; }
+  .clip:nth-child(3)  { grid-column: span 4; --r: 1.6deg; --y: -6px; --paper: #ffe9a8; z-index: 5; }
+  .clip:nth-child(4)  { grid-column: span 4; --r: -2.2deg; --y: 14px; --paper: #ffffff; z-index: 6; }
+  .clip:nth-child(5)  { grid-column: span 4; --r: 1deg;   --y: -12px; --x: -6px; --paper: #f7cfc0; z-index: 4; }
+  .clip:nth-child(6)  { grid-column: span 5; --r: -1.6deg; --y: 4px; --paper: #dfe8ee; z-index: 5; }
+  .clip:nth-child(7)  { grid-column: span 7; --r: 1.3deg; --y: 16px; --x: -10px; --paper: #f4eedd; z-index: 6; }
+  .clip:nth-child(8)  { grid-column: span 4; --r: 2.4deg; --y: 6px; --paper: #e4002b; --fg: #fff; z-index: 7; }
+  .clip:nth-child(9)  { grid-column: span 4; --r: -1.4deg; --y: 22px; --paper: #ffffff; z-index: 6; }
+  .clip:nth-child(10) { grid-column: span 4; --r: 1.8deg; --y: 0px; --x: -6px; --paper: #d9e6c8; z-index: 5; }
+
+  .top { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid currentColor; padding-bottom: 8px; }
+  .rank { font-family: var(--mast); font-weight: 800; font-size: 34px; line-height: .9; }
+  .src { font-family: var(--mast); font-weight: 800; font-size: 15px; letter-spacing: .01em; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .date { font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 2px 8px; border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(-2deg); }
+  .clip h2 { font-family: var(--serif); font-weight: 900; font-size: 21px; line-height: 1.28; margin: 0; letter-spacing: -.02em; text-wrap: balance; word-break: keep-all; }
+  .clip:nth-child(1) h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.16; }
+  .clip:nth-child(7) h2 { font-size: clamp(22px, 2.3vw, 30px); }
+  .orig { font-family: var(--mast); font-style: italic; font-weight: 500; font-size: 13px; opacity: .72; margin: 0; }
+  .sum { font-size: 14px; margin: 0; word-break: keep-all; }
+  .clip:nth-child(1) .sum { font-size: 16px; max-width: 60ch; }
+  .why { font-size: 13px; margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed currentColor; word-break: keep-all; }
+  .why b { background: rgba(255, 224, 80, .85); color: #161513; padding: 0 5px; margin-right: 6px; font-size: 11px; letter-spacing: .06em; }
+  .basis { font-size: 10.5px; opacity: .65; letter-spacing: .04em; }
+  .go { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-top: auto; padding-top: 4px; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 72px; border-top: 1px solid rgba(243,236,220,.3); padding-top: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; font-size: 13px; color: rgba(243,236,220,.75); }
+  footer h3 { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--cream); margin: 0 0 10px; }
+  footer ol, footer ul { margin: 0; padding-left: 20px; }
+  footer li { margin-bottom: 5px; overflow-wrap: anywhere; }
+  footer a { color: var(--cream); }
+
+  @media (max-width: 960px) {
+    header { grid-template-columns: 1fr; } .meta { text-align: left; }
+    .board { gap: 22px 12px; }
+    .clip:nth-child(n) { grid-column: span 6; --x: 0px; --y: 0px; }
+    .clip:nth-child(1) { grid-column: span 12; }
+    footer { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 28px 16px 48px; }
+    .clip:nth-child(n) { grid-column: span 12; }
+    .clip:nth-child(odd) { --r: -.8deg; } .clip:nth-child(even) { --r: .8deg; }
+  }
+  @media (prefers-reduced-motion: reduce) { .clip { transition: none; } }
+  @media print { body { background: #fff; color: #000; } .clip { box-shadow: none; border: 1px solid #999; transform: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="meta"><b id="date"></b><span id="window"></span></div>
+  </header>
+  <main class="board" id="board"></main>
+  <footer>
+    <div><h3>출처</h3><ol id="sources"></ol></div>
+    <div><h3>이 클리핑의 한계</h3><ul id="notes"></ul></div>
+  </footer>
+</div>
+
+<!-- 이 블록의 JSON만 교체한다. 스키마는 SKILL.md 참고. -->
+<script id="data" type="application/json">{
+  "title": "AI 산업 클리핑",
+  "kicker": "Daily AI Industry Clipping",
+  "date": "2026.12.17",
+  "window": "12.16 ~ 12.17 보도 기준",
+  "lede": "하루의 무게중심은 기술이 아니라 돈과 규칙이었다. 4개 주가 프런티어 모델 개발 중단을 요구하는 소송을 냈고, 월가는 AI 부채에 값을 더 매기기 시작했다. 자금은 OpenAI보다 Anthropic 쪽으로 기우는 모습이다.",
+  "items": [
+    {
+      "source": "The Washington Post", "published": "12.16", "tag": "소송",
+      "headline": "4개 주, OpenAI·Anthropic·구글 등 제소… \"안전 검증 전까지 개발 멈춰라\"",
+      "original": "OpenAI, Anthropic, Google and others sued by states over AI safety",
+      "summary": "로드아일랜드·켄터키·뉴멕시코·뉴햄프셔가 로드아일랜드 연방지방법원에 소송을 냈다. 피고는 Anthropic, OpenAI, Meta, 구글, SpaceX와 일부 중국 AI 기업이다. 독립 감시기구가 안전을 확인할 때까지 프런티어 모델의 학습과 출시를 멈추게 해 달라는 요구이며, 금전 배상은 청구하지 않은 것으로 보도됐다.",
+      "so_what": "가처분이 받아들여지면 피고 기업들의 신모델 출시 일정이 법원 손에 넘어간다. 배상액이 아니라 출시 일정이 걸린 소송이다.",
+      "url": "https://www.washingtonpost.com/technology/2026/12/16/openai-anthropic-google-others-sued-by-states-over-ai-safety/",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "Bloomberg", "published": "12.16", "tag": "자금",
+      "headline": "골드만·아폴로, Anthropic 170억 달러 칩 금융 협의",
+      "original": "Goldman, Apollo in Talks on $17 Billion Anthropic Chip Financing Deal",
+      "summary": "Anthropic이 엔비디아 칩 구매 자금으로 약 170억 달러를 대출로 조달하는 방안을 대주단과 협의 중이라고 보도됐다. Apollo, Blackstone, Goldman Sachs가 거래 구조를 논의하고 있다.",
+      "so_what": "금리와 조건이 공개되면 AI 인프라 부채의 시장 가격이 드러난다. 뒤따를 다른 기업 조달의 기준점이 된다.",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/goldman-apollo-weigh-17-billion-chip-debt-deal-for-anthropic",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "CNBC", "published": "12.17", "tag": "자금",
+      "headline": "월가, AI 부채에 지갑 닫기 시작했다",
+      "original": "Wall Street is growing wary of AI debt. Here's what it will still finance",
+      "summary": "대주들이 AI 데이터센터 프로젝트를 더 깐깐하게 심사하고 차입 비용도 오르고 있다. Morgan Stanley는 2026~2028년 하이퍼스케일러 투자 약 3조 8천억 달러 가운데 절반 이상을 신용시장이 댈 것으로 추정한다.",
+      "so_what": "투자의 절반을 빚에 기대는 구조에서 금리가 오르면 설비투자 회수 기간이 길어진다. 데이터센터·전력·장비 수주에도 속도 조절 신호다.",
+      "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "CNBC", "published": "12.17", "tag": "정책",
+      "headline": "MS·아마존, 백악관 자율 AI 안전 협약 합류",
+      "original": "Microsoft and Amazon join Trump's voluntary AI safety pact",
+      "summary": "협약은 내부 안전팀 운영, 독립 감사, 이사회 차원의 감독을 담고 있다. Microsoft의 Brad Smith 사장이 서명과 이행 의지를 밝혔다. 자율 약속이며 두 회사의 이행 시한은 정해지지 않았다.",
+      "so_what": "강제력 없는 약속이라 당장의 비용은 작다. 다만 주 정부 소송과 맞물려 '자율이냐 법이냐'의 기준선으로 쓰일 수 있다.",
+      "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "Fortune", "published": "12.16", "tag": "자금",
+      "headline": "OpenAI 신규 라운드 미달… 투자자는 Anthropic을 더 안전하게 본다",
+      "original": "OpenAI's latest round remains unfilled as investors see Anthropic as a safer bet",
+      "summary": "OpenAI가 추진 중인 100억 달러 이상 규모의 투자 라운드가 목표액을 채우지 못하고 있다고 보도됐다. 매출 흐름이 당초 전망에 못 미친다는 내용도 함께 나왔다. OpenAI는 이를 확인하지 않았다.",
+      "so_what": "사실이라면 OpenAI의 인프라 약정 이행 능력에 물음표가 붙는다. OpenAI 의존도가 높은 협력사·고객사는 대안을 점검할 시점이다.",
+      "url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/",
+      "basis": "검색 요약 기준 · 익명 소식통 보도"
+    },
+    {
+      "source": "Bloomberg", "published": "12.16", "tag": "시장",
+      "headline": "Anthropic이 이끈 AI주 반등",
+      "original": "Anthropic Leads AI Stock Rebound on New Model Buzz, Chip Relief",
+      "summary": "신모델 출시 기대가 퍼지며 Anthropic 주가가 장중 최대 3.7% 올랐다. 상장 후 보호예수 해제 물량에 대한 우려도 누그러졌다. 엔비디아는 장중 하락을 딛고 1.3% 상승했다.",
+      "so_what": "신모델 기대는 확인되지 않은 소문이다. 실적이 아니라 심리가 만든 반등으로 읽는 편이 안전하다.",
+      "url": "https://bloomberg.com/news/articles/2026-12-16/anthropic-leads-ai-stock-rebound-as-chip-demand-fears-ease",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "Bloomberg", "published": "12.16", "tag": "지정학",
+      "headline": "시진핑, 미국 동맹국 사이에서 AI 규칙 주도권의 틈을 찾다",
+      "original": "China's Xi Finds Opening Among US Allies in Strategy to Shape AI Rules",
+      "summary": "중국이 AI 국제 규범을 자국에 유리하게 짜려는 전략을 펴는 가운데, 미국의 동맹국들 사이에서 호응의 여지가 생기고 있다는 내용의 기사다.",
+      "so_what": "규범이 미국식과 중국식으로 갈리면 여러 나라에서 AI를 파는 기업의 규제 대응 비용이 이중으로 든다.",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/china-s-xi-finds-opening-among-us-allies-in-strategy-to-shape-ai-rules",
+      "basis": "헤드라인 기준"
+    },
+    {
+      "source": "CNBC", "published": "12.16", "tag": "제품",
+      "headline": "애플, Siri AI 무료 사용량 320회에서 20회로",
+      "original": "Apple is capping Siri AI just as it gives users more reasons to try it",
+      "summary": "iOS 27.3부터 고급 Siri 요청에 하루 한도가 붙는다. CNBC 테스트에서 기기당 무료 한도는 320회에서 20회로 줄었고, iCloud+ 유료 가입자는 더 많이 쓸 수 있다.",
+      "so_what": "애플조차 추론 비용을 무료로 감당하지 못한다는 신호다. 소비자용 AI의 유료화가 빨라진다.",
+      "url": "https://www.cnbc.com/2026/12/16/apple-siri-ai-usage-limits-icloud-plus.html",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "CNBC", "published": "12.16", "tag": "정책",
+      "headline": "제프리스, 민주당판 'AI 권리장전' 공개",
+      "original": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
+      "summary": "차기 하원의장 Hakeem Jeffries가 AI 안전과 데이터센터 규제를 포함한 우선 과제를 내놨다. 120대 의회 초반에 관련 결의안을 하원 표결에 부치겠다고 밝혔다.",
+      "so_what": "결의안은 구속력이 없지만 데이터센터 규제가 의제에 오른 점이 눈에 띈다. 전력·부지 인허가 비용의 변수다.",
+      "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+      "basis": "검색 요약 기준"
+    },
+    {
+      "source": "Fortune", "published": "12.16", "tag": "산업",
+      "headline": "보험업계, 인수 심사부터 보상 처리까지 AI에 베팅",
+      "original": "Inside the insurance industry's growing AI ambitions",
+      "summary": "보험사들이 인수 심사와 보상 처리 등 핵심 업무에 AI를 넣으며 성과가 나는 영역과 달라지는 업무 방식을 짚은 기사다.",
+      "so_what": "AI 공급사가 아닌 사용 기업 쪽에서 실제 효율이 확인되는지가 AI 투자 회수의 최종 근거다.",
+      "url": "https://fortune.com/2026/12/16/insurers-are-betting-big-on-ai-heres-where-they-are-seeing-gains-and-changing-workflows-from-underwriting-to-claims-processing/",
+      "basis": "헤드라인 기준"
+    }
+  ],
+  "notes": [
+    "The Economist, The New York Times, FT, WSJ, Reuters는 검색 도구와 브라우저 접근이 모두 차단되어(403) 이번 클리핑에 포함하지 못했다.",
+    "실제 구성: Bloomberg 3, CNBC 4, Fortune 2, The Washington Post 1.",
+    "기사 본문은 대부분 유료 구독 벽 뒤에 있어 요약은 검색 결과 요약에 근거한다. 2건은 헤드라인만 확인했다.",
+    "투자 판단 전에는 원문과 숫자를 직접 확인할 것."
+  ]
+}</script>
+<script>
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const set = (id, t) => document.getElementById(id).textContent = t || '';
+  document.title = `${d.title} · ${d.date}`;
+  set('kicker', d.kicker || 'Daily AI Industry Clipping');
+  set('title', d.title); set('lede', d.lede); set('date', d.date); set('window', d.window);
+
+  const board = document.getElementById('board'), sources = document.getElementById('sources');
+  d.items.forEach((it, i) => {
+    const a = el('a', 'clip'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const top = el('div', 'top');
+    top.append(el('span', 'rank', String(i + 1).padStart(2, '0')), el('span', 'src', it.source), el('span', 'date', it.published));
+    a.append(top);
+    if (it.tag) a.append(el('span', 'tag', it.tag));
+    a.append(el('h2', null, it.headline));
+    if (it.original) a.append(el('p', 'orig', it.original));
+    if (it.summary) a.append(el('p', 'sum', it.summary));
+    if (it.so_what) { const w = el('p', 'why'); w.append(el('b', null, '시사점'), document.createTextNode(it.so_what)); a.append(w); }
+    if (it.basis) a.append(el('span', 'basis', '※ ' + it.basis));
+    a.append(el('span', 'go', '원문 보기 →'));
+    board.append(a);
+
+    const li = el('li'); const l = el('a', null, `${it.source} — ${it.original || it.headline}`);
+    l.href = it.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; li.append(l); sources.append(li);
+  });
+  const notes = document.getElementById('notes');
+  (d.notes || []).forEach(n => notes.append(el('li', null, n)));
+</script>
+</body>
+</html>
