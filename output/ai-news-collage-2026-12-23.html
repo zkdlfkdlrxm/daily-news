@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 산업 클리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #1c1b19;
+    --ink: #161513;
+    --cream: #f3ecdc;
+    --accent: #e4002b;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+    --mast: "Playfair Display", "Noto Serif KR", Georgia, serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #3a352c 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, #2c2a33 0%, transparent 60%),
+      var(--desk);
+    color: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  /* ---------- header ---------- */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 44px; border-bottom: 3px double rgba(243,236,220,.45); padding-bottom: 22px; }
+  .kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 7vw, 92px); line-height: 1; margin: 10px 0 14px; letter-spacing: -.03em; text-wrap: balance; }
+  .lede { max-width: 62ch; font-size: 16px; color: rgba(243,236,220,.82); margin: 0; }
+  .meta { text-align: right; font-size: 13px; color: rgba(243,236,220,.7); font-variant-numeric: tabular-nums; }
+  .meta b { display: block; font-family: var(--mast); font-size: 30px; color: var(--cream); letter-spacing: -.01em; }
+
+  /* ---------- collage ---------- */
+  .board { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px 10px; align-items: start; }
+  .clip {
+    --r: 0deg; --x: 0px; --y: 0px; --paper: #f4eedd; --fg: var(--ink);
+    position: relative; display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 22px 18px; background: var(--paper); color: var(--fg);
+    text-decoration: none;
+    transform: rotate(var(--r)) translate(var(--x), var(--y));
+    box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 18px 34px -14px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.3);
+    transition: transform .25s ease, box-shadow .25s ease;
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px);
+  }
+  .clip:hover, .clip:focus-visible { transform: rotate(0deg) scale(1.03); z-index: 30; outline: none; box-shadow: 0 30px 60px -18px rgba(0,0,0,.9), 0 0 0 2px var(--accent); }
+  .clip::before { /* tape */
+    content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 236, 170, .55); box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+  .clip:nth-child(even)::before { left: 18%; transform: rotate(5deg); background: rgba(220, 230, 240, .5); }
+  .clip:nth-child(3n)::before { left: 78%; transform: rotate(-7deg); }
+
+  /* layout: 7/5 · 4/4/4 · 5/7 · 4/4/4 — overlaps come from rotation + offsets */
+  .clip:nth-child(1)  { grid-column: span 7; --r: -1.2deg; --paper: #f6f0e1; z-index: 3; }
+  .clip:nth-child(2)  { grid-column: span 5; --r: 2deg;   --y: 18px; --x: -8px; --paper: #17161a; --fg: #f3ecdc; z-index: 4; }
+  .clip:nth-child(3)  { grid-column: span 4; --r: 1.6deg; --y: -6px; --paper: #ffe9a8; z-index: 5; }
+  .clip:nth-child(4)  { grid-column: span 4; --r: -2.2deg; --y: 14px; --paper: #ffffff; z-index: 6; }
+  .clip:nth-child(5)  { grid-column: span 4; --r: 1deg;   --y: -12px; --x: -6px; --paper: #f7cfc0; z-index: 4; }
+  .clip:nth-child(6)  { grid-column: span 5; --r: -1.6deg; --y: 4px; --paper: #dfe8ee; z-index: 5; }
+  .clip:nth-child(7)  { grid-column: span 7; --r: 1.3deg; --y: 16px; --x: -10px; --paper: #f4eedd; z-index: 6; }
+  .clip:nth-child(8)  { grid-column: span 4; --r: 2.4deg; --y: 6px; --paper: #e4002b; --fg: #fff; z-index: 7; }
+  .clip:nth-child(9)  { grid-column: span 4; --r: -1.4deg; --y: 22px; --paper: #ffffff; z-index: 6; }
+  .clip:nth-child(10) { grid-column: span 4; --r: 1.8deg; --y: 0px; --x: -6px; --paper: #d9e6c8; z-index: 5; }
+
+  .top { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid currentColor; padding-bottom: 8px; }
+  .rank { font-family: var(--mast); font-weight: 800; font-size: 34px; line-height: .9; }
+  .src { font-family: var(--mast); font-weight: 800; font-size: 15px; letter-spacing: .01em; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .date { font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 2px 8px; border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(-2deg); }
+  .clip h2 { font-family: var(--serif); font-weight: 900; font-size: 21px; line-height: 1.28; margin: 0; letter-spacing: -.02em; text-wrap: balance; word-break: keep-all; }
+  .clip:nth-child(1) h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.16; }
+  .clip:nth-child(7) h2 { font-size: clamp(22px, 2.3vw, 30px); }
+  .orig { font-family: var(--mast); font-style: italic; font-weight: 500; font-size: 13px; opacity: .72; margin: 0; }
+  .sum { font-size: 14px; margin: 0; word-break: keep-all; }
+  .clip:nth-child(1) .sum { font-size: 16px; max-width: 60ch; }
+  .why { font-size: 13px; margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed currentColor; word-break: keep-all; }
+  .why b { background: rgba(255, 224, 80, .85); color: #161513; padding: 0 5px; margin-right: 6px; font-size: 11px; letter-spacing: .06em; }
+  .basis { font-size: 10.5px; opacity: .65; letter-spacing: .04em; }
+  .go { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-top: auto; padding-top: 4px; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 72px; border-top: 1px solid rgba(243,236,220,.3); padding-top: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; font-size: 13px; color: rgba(243,236,220,.75); }
+  footer h3 { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--cream); margin: 0 0 10px; }
+  footer ol, footer ul { margin: 0; padding-left: 20px; }
+  footer li { margin-bottom: 5px; overflow-wrap: anywhere; }
+  footer a { color: var(--cream); }
+
+  @media (max-width: 960px) {
+    header { grid-template-columns: 1fr; } .meta { text-align: left; }
+    .board { gap: 22px 12px; }
+    .clip:nth-child(n) { grid-column: span 6; --x: 0px; --y: 0px; }
+    .clip:nth-child(1) { grid-column: span 12; }
+    footer { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 28px 16px 48px; }
+    .clip:nth-child(n) { grid-column: span 12; }
+    .clip:nth-child(odd) { --r: -.8deg; } .clip:nth-child(even) { --r: .8deg; }
+  }
+  @media (prefers-reduced-motion: reduce) { .clip { transition: none; } }
+  @media print { body { background: #fff; color: #000; } .clip { box-shadow: none; border: 1px solid #999; transform: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="meta"><b id="date"></b><span id="window"></span></div>
+  </header>
+  <main class="board" id="board"></main>
+  <footer>
+    <div><h3>출처</h3><ol id="sources"></ol></div>
+    <div><h3>이 클리핑의 한계</h3><ul id="notes"></ul></div>
+  </footer>
+</div>
+
+<!-- 이 블록의 JSON만 교체한다. 스키마는 SKILL.md 참고. -->
+<script id="data" type="application/json">{"title":"AI 산업 클리핑","kicker":"Daily AI Industry Clipping","date":"2026.12.23","window":"12.22 보도 기준 (미국 시간, 최근 24시간)","lede":"미 의회를 통과한 AI 칩 수출통제 법안이 하루를 지배했다. 동맹국까지 반발하고 반도체주가 밀린 가운데, Anthropic 주가 급락과 'AI 설비투자 2028년 정점' 설문이 겹치며 AI 트레이드의 체력이 시험대에 올랐다.","items":[{"source":"The Washington Post","published":"12.22","tag":"지정학","headline":"美 칩 수출통제 법안에 중국·유럽·일본 일제히 반발","original":"China, Europe, Japan hit back at U.S. over broad chip restrictions","summary":"상원 만장일치, 하원 331대 0으로 통과된 AI 칩·반도체 장비 수출통제 법안이 대통령 서명을 기다리고 있다. 중국 상무부는 '단호한 대응 조치'를 예고했고, 동맹국에 150일 안에 대중 장비 규제를 맞추라고 요구하는 조항에 EU와 네덜란드, 일본이 반발했다. 한국 산업부도 주요 반도체 기업을 소집해 영향을 점검 중인 것으로 전해졌다.","so_what":"ASML은 중국 매출 비중이 약 20%(90억 달러 이상)로 직접 노출돼 있고, 1월 10일 미중 무역 휴전 만료와 겹쳐 삼성·SK하이닉스의 중국 사업과 장비 조달 계획에 보복 리스크가 더해진다.","url":"https://www.washingtonpost.com/national-security/2026/12/22/china-europe-japan-hit-back-us-over-broad-chip-restrictions/","basis":"검색 요약 기준"},{"source":"Bloomberg","published":"12.22","tag":"시장","headline":"Anthropic, 나스닥100 편입 후 이틀 새 13% 급락","original":"Anthropic’s Nasdaq-Inclusion Rout Worsens as AI Trade Gets Hit","summary":"Anthropic 주가가 22일 오후 장중 9% 가까이 떨어져 이틀 낙폭이 13%에 달했다. 지난달 상장 이후 최악의 이틀 성적이다. 21일 CoreWeave를 대신해 나스닥100에 편입된 직후 매도가 쏟아졌고, 최근 이틀간 지수를 가장 크게 끌어내린 종목이 됐다. 그래도 주가는 여전히 70% 오른 상태라고 Bloomberg는 전했다.","so_what":"지수 편입 직후 대형 AI주가 지수를 끌어내리는 구조가 되면서, 나스닥100 추종 자금 전체가 단일 AI 종목 변동성에 노출됐다.","url":"https://www.bloomberg.com/news/articles/2026-12-22/anthropic-s-nasdaq-inclusion-rout-worsens-as-ai-trade-gets-hit","basis":"검색 요약 기준"},{"source":"CNBC","published":"12.22","tag":"반도체","headline":"수출통제 법안 통과에 반도체주 동반 하락","original":"Chip stocks fall after House passes bill tightening AI export controls","summary":"하원 통과 이후 삼성전자가 3%, 미국 상장 SK하이닉스 주식이 5% 가까이, TSMC가 뉴욕에서 3% 넘게 내렸다. ASML은 이 법안이 칩 부족을 악화시키고 중국의 자체 장비 개발을 앞당길 수 있다고 경고했다.","so_what":"한국 메모리 2사 주가가 미국 정책 한 건에 즉각 반응했다. 중국향 매출과 현지 공장 장비 반입 조건이 2027년 실적 가이던스의 변수가 된다.","url":"https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html","basis":"검색 요약 기준"},{"source":"Bloomberg","published":"12.22","tag":"자금","headline":"SAP, AI 기업용 플래닝 스타트업 Pigment 인수 독점 협상","original":"SAP in Talks to Buy Pigment in Biggest Deal Under CEO Klein","summary":"SAP가 프랑스 AI 소프트웨어 스타트업 Pigment 인수를 위한 독점 협상에 들어갔다. Pigment는 10월 투자 유치 때 23억 달러로 평가받았다. 거래는 노사협의회 협의와 규제 승인을 거쳐 2027년 상반기 종결이 예상된다. 인수가는 공개되지 않았고, CNBC는 소식통을 인용해 30억 달러라고 보도했다.","so_what":"30억 달러가 맞다면 연매출 1억 달러대 회사에 약 30배를 치르는 셈이다. 기존 엔터프라이즈 소프트웨어 강자가 AI 역량을 자체 개발 대신 비싼 값에 사들이는 국면이다.","url":"https://www.bloomberg.com/news/articles/2026-12-22/sap-in-exclusive-talks-to-buy-french-excel-challenger-pigment","basis":"검색 요약 기준"},{"source":"Bloomberg","published":"12.22","tag":"시장","headline":"투자자 4명 중 3명 \"AI 설비투자, 2028년까지 정점\"","original":"Investors See AI Capex Peaking by 2028, Barclays Survey Shows","summary":"Barclays가 투자자 약 300명을 조사한 결과 4분의 3 가까이가 AI 인프라 지출이 2년 안에 정점에 이를 것으로 봤다. 3분의 1 이상은 2027년 말 이전을 정점으로 예상했다.","so_what":"AI 인프라 수주에 기댄 장비·전력·부품 업체의 2028년 이후 성장률 가정을 낮춰 잡아야 한다는 신호다. 다만 이는 심리 조사이며 실제 지출은 빅테크 분기 가이던스로 확인해야 한다.","url":"https://www.bloomberg.com/news/articles/2026-12-22/investors-see-ai-capex-peaking-by-2028-barclays-survey-shows","basis":"검색 요약 기준"},{"source":"Fortune","published":"12.22","tag":"자금","headline":"AI 8대 기업 부채성 부담 2조 달러…순환 거래가 위험 가린다","original":"Why the AI boom’s biggest risk is the one we can’t see","summary":"Nvidia·Microsoft·Broadcom·Alphabet·Amazon·Anthropic·Meta·Oracle의 부채성 부담이 2025년 말보다 50% 이상 늘어 약 2조 달러에 이르렀다고 Fortune이 전했다. Nvidia가 CoreWeave 지분 10%를 보유하면서 칩도 파는 식의 순환 구조가 실제 위험을 가린다는 지적이다.","so_what":"AI 수요가 꺾이면 충격이 주가보다 신용시장에서 먼저 나타날 수 있다. AI 인프라 거래처의 계약 질과 차입 조건을 따로 점검할 이유다.","url":"https://fortune.com/2026/12/22/ai-boom-biggest-risk-nvidia-neoclouds-coreweave-chips-gpu-wall-street/","basis":"검색 요약 기준"},{"source":"Bloomberg","published":"12.22","tag":"산업","headline":"AI 해킹 폭증에 보안업체들 \"신규 고객 못 받는다\"","original":"AI Cyberattacks Are Overwhelming the World's Cyber Defense Firms","summary":"Palo Alto Networks의 사고 대응 조직은 AI 도구가 쓰인 해킹 문의를 하루 50건 넘게 받고 있다. 대만 보안업체 TeamT5는 일감이 밀려 신규 고객을 돌려보내고 있고, 미국 LevelBlue는 9월 초 이후 하루 지원 요청이 5배로 늘었다.","so_what":"보안업체에는 매출 기회지만, 일반 기업에는 사고가 났을 때 대응 인력을 제때 구하지 못할 위험이다. 사고 대응 계약을 미리 확보해 두는 비용이 오를 가능성이 크다.","url":"https://www.bloomberg.com/news/features/2026-12-22/ai-cyberattacks-are-overwhelming-the-world-s-cyber-defense-firms","basis":"검색 요약 기준"},{"source":"The Washington Post","published":"12.22","tag":"정책","headline":"차기 상원 정보위원장 워너 \"AI 사고 가능성 80%\"…의무 안전기준 추진","original":"Senate intelligence chief takes aim at AI industry","summary":"새 의회에서 상원 정보위원회를 맡는 마크 워너 의원이 가까운 시일 내 AI 사고가 날 확률을 80%로 본다고 밝혔다. 그는 AI 기업에 자율이 아닌 의무 안전기준을 적용해야 한다는 입장이다. 80%는 측정치가 아니라 개인 추정이다(분석 기사).","so_what":"자율 규제에서 의무 규제로 넘어가면 프런티어 모델 기업의 출시 일정과 컴플라이언스 비용이 늘어난다. 입법 여부는 아직 미정이다.","url":"https://www.washingtonpost.com/business/2026/12/22/senate-intelligence-chief-takes-aim-ai-industry/","basis":"검색 요약 기준"},{"source":"Bloomberg","published":"12.22","tag":"산업","headline":"멕시코, 대만산 AI 서버 부품 통관 방식 변경 제안","original":"Mexico Aims to Keep Taiwan Servers From Inflating Its US Trade Surplus","summary":"멕시코 정부가 대만 당국과 제조사에 AI 칩·서버 부품의 통관 신고 방식을 바꾸자고 제안한 것으로 보도됐다. 멕시코에서 조립된 서버의 완제품 가치가 통째로 멕시코의 대미 수출로 잡혀 흑자가 부풀려지는 것을 막으려는 목적이다. 익명 소식통 기반 보도로, 공식 확인은 없다.","so_what":"AI 서버의 멕시코 경유 공급망이 통상 마찰의 표적이 될 수 있다. 서버 조달 단가와 납기에 관세·원산지 변수가 추가된다.","url":"https://www.bloomberg.com/news/articles/2026-12-22/mexico-aims-to-keep-taiwan-servers-from-inflating-its-us-trade-surplus","basis":"검색 요약 기준"},{"source":"CNBC","published":"12.22","tag":"제품","headline":"OpenAI·Anthropic, 연말 모델 출시 러시…\"내년은 올해의 10배\"","original":"OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027","summary":"Anthropic은 Opus 5.6과 Sonnet 5.6을, OpenAI는 GPT-6.2 Cyber를 내놓는 등 양사가 연말에 모델 출시를 몰아서 진행했다. Anthropic의 잭 클라크는 내년이 올해의 10배처럼 느껴질 것이라고 말했다.","so_what":"모델 교체 주기가 짧아질수록 이를 쓰는 기업은 검증·전환 비용이 반복해서 든다. 특정 모델에 묶이지 않는 도입 구조가 비용 통제에 유리하다.","url":"https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html","basis":"검색 요약 기준"}],"notes":["The Economist, NYT, FT, WSJ, Reuters, AP, BBC는 검색 도구 접근이 차단돼 이번 클리핑에 포함하지 못했다. 이들 매체의 단독 보도는 빠져 있을 수 있다.","이 세션의 네트워크 정책상 기사 원문 페이지를 열 수 없어 10건 모두 검색 결과의 제목·요약만으로 작성했다(전 건 '검색 요약 기준'). 수치는 원문에서 재확인이 필요하다.","10건 모두 12.22(미국 시간) 보도다. 범위를 48시간으로 넓히지 않았다.","SAP–Pigment 인수가 30억 달러는 CNBC의 익명 소식통 보도이며 회사가 공개한 수치가 아니다.","매체 구성: Bloomberg 5, The Washington Post 2, CNBC 2, Fortune 1."]}</script>
+<script>
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const set = (id, t) => document.getElementById(id).textContent = t || '';
+  document.title = `${d.title} · ${d.date}`;
+  set('kicker', d.kicker || 'Daily AI Industry Clipping');
+  set('title', d.title); set('lede', d.lede); set('date', d.date); set('window', d.window);
+
+  const board = document.getElementById('board'), sources = document.getElementById('sources');
+  d.items.forEach((it, i) => {
+    const a = el('a', 'clip'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const top = el('div', 'top');
+    top.append(el('span', 'rank', String(i + 1).padStart(2, '0')), el('span', 'src', it.source), el('span', 'date', it.published));
+    a.append(top);
+    if (it.tag) a.append(el('span', 'tag', it.tag));
+    a.append(el('h2', null, it.headline));
+    if (it.original) a.append(el('p', 'orig', it.original));
+    if (it.summary) a.append(el('p', 'sum', it.summary));
+    if (it.so_what) { const w = el('p', 'why'); w.append(el('b', null, '시사점'), document.createTextNode(it.so_what)); a.append(w); }
+    if (it.basis) a.append(el('span', 'basis', '※ ' + it.basis));
+    a.append(el('span', 'go', '원문 보기 →'));
+    board.append(a);
+
+    const li = el('li'); const l = el('a', null, `${it.source} — ${it.original || it.headline}`);
+    l.href = it.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; li.append(l); sources.append(li);
+  });
+  const notes = document.getElementById('notes');
+  (d.notes || []).forEach(n => notes.append(el('li', null, n)));
+</script>
+</body>
+</html>
